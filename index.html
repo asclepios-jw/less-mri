@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>MRI를 덜 찍으면</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>MRI를 덜 찍으면</h1><p id="say" aria-live="polite"></p></header>
+<main>
+  <section><h2>MRI가 받은 신호</h2><canvas id="k" width="512" height="512" role="img" aria-label="원시 신호. 문지르면 지워진다"></canvas>
+    <div id="brush"><div role="group" aria-label="붓"><button type="button" data-b="0" aria-pressed="true">문질러 지우기</button><button type="button" data-b="1">되살리기</button></div><label for="bs">붓 크기<input id="bs" type="range" min="4" max="60" value="22"></label></div></section>
+  <section><h2 id="right">그 신호로 만든 영상</h2><canvas id="im" width="512" height="512" role="img" aria-labelledby="say"></canvas>
+    <div id="views" role="group" aria-label="보기"><button type="button" data-v="now" aria-pressed="true">지금 영상</button><button type="button" data-v="full">다 찍은 영상</button><button type="button" data-v="diff">둘의 차이</button></div></section>
+</main>
+<section id="ctl">
+  <div><h2>이렇게 덜 찍어 보기</h2><div id="kinds" role="group" aria-label="덜 찍는 방법"></div><p id="why"></p></div>
+  <div><h2>빈 곳을 채우는 법</h2><div id="recs" role="group" aria-label="복원"><button type="button" data-r="zero" aria-pressed="true">비워 두기</button><button type="button" data-r="cs">압축 센싱으로 채우기</button></div><p id="recsay" role="status"></p>
+    <h2>영상 종류</h2><div id="sets" role="group" aria-label="영상 종류"><button type="button" data-s="t2">T2</button><button type="button" data-s="t1">T1</button><button type="button" data-s="fl">FLAIR</button></div></div>
+</section>
+<footer>
+  <h2>왜 이런 일이 생기나요</h2>
+  <p>MRI는 사진처럼 점을 하나씩 찍지 않습니다. 물결무늬가 영상에 얼마나 들어 있는지를 하나씩 잽니다. 가운데에는 완만한 물결, 곧 큰 밝기가 있고 바깥에는 촘촘한 물결, 곧 가는 윤곽이 있습니다. 왼쪽 그림의 세로 한 줄이 한 번 찍는 일이라, 줄을 덜 찍으면 그만큼 빨리 끝납니다.</p>
+  <ul><li><b>압축 센싱</b>은 찍은 신호는 그대로 지키면서, 웨이블릿이라는 조각으로 나눴을 때 가장 단출한 영상을 찾습니다. 무작위로 골라 찍었을 때만 도움이 됩니다. 규칙적으로 건너뛰면 겹친 모습도 진짜처럼 보여 가려낼 수 없습니다.</li><li>이 영상은 자석이 약한 장비(0.3T)로 찍어 잡음이 많습니다. 다 찍은 영상에도 잡음이 있어 오차가 0에 가까워지지 않고, 압축 센싱의 효과도 크지 않습니다.</li><li>숫자만 보면 가운데만 찍은 쪽이 무작위보다 차이가 작습니다. 이 숫자는 밝기 차이를 잰 것이라, 윤곽이 뭉개진 정도는 눈으로 견주어 보십시오.</li><li>요즘 장비는 코일마다 보는 자리가 다른 점까지 써서 훨씬 잘 채웁니다. 여기서는 코일 네 개의 영상을 제곱해 더하기만 했습니다.</li><li>배우기 위한 페이지입니다. 진단에 쓰는 영상이 아닙니다.</li></ul>
+  <p>자료: <a href="https://doi.org/10.5281/zenodo.8056074">M4Raw</a> (Lyu 외, 건강한 자원자의 0.3T 뇌 MRI 원시 자료), <a href="https://creativecommons.org/licenses/by/4.0/deed.ko">CC BY 4.0</a>. 한 사람의 한 단면을 골라 되풀이 촬영을 평균 냈습니다. 논문: <a href="https://doi.org/10.1038/s41597-023-02181-4">Scientific Data 10, 264 (2023)</a></p>
+</footer>
+<script src="kspace.js"></script><script src="data_t2.js"></script><script src="app.js"></script><script src="data_t1.js" async></script><script src="data_fl.js" async></script>
+</body>
+</html>
